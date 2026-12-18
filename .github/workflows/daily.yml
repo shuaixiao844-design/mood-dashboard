@@ -1,0 +1,80 @@
+name: 每日情绪面板数据更新
+
+on:
+  schedule:
+    # UTC 00:30 = 北京时间 08:30（收盘数据已出炉，避开上游更新窗口）
+    - cron: '30 0 * * *'
+  workflow_dispatch:  # 支持手动补跑
+
+# 防止并发运行导致数据竞争
+concurrency:
+  group: mood-daily
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: 检出仓库
+        uses: actions/checkout@v4
+
+      - name: 设置 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: 安装依赖
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: 运行统一采集（build_all：2项self + 6项proxy）
+        id: collect
+        env:
+          MX_APIKEY: ${{ secrets.MX_APIKEY }}
+        run: |
+          if [ -z "$MX_APIKEY" ]; then
+            echo "::error::MX_APIKEY secret 未配置，请在仓库 Settings > Secrets 添加"
+            exit 1
+          fi
+          for i in 1 2 3; do
+            echo "=== 第 $i 次尝试 ==="
+            python collector/build_all.py && exit 0
+            echo "第 $i 次失败，等待 $((i*30)) 秒后重试"
+            sleep $((i*30))
+          done
+          echo "::error::采集脚本连续 3 次失败"
+          exit 1
+
+      - name: 数据契约校验（离线，联网抓取已在采集步骤完成）
+        run: python verify.py --offline
+
+      - name: 检测是否有数据变更
+        id: diff
+        run: |
+          if git diff --quiet data/; then
+            echo "changed=false" >> $GITHUB_OUTPUT
+            echo "数据日期未变，跳过提交"
+          else
+            echo "changed=true" >> $GITHUB_OUTPUT
+            echo "检测到数据变更"
+          fi
+
+      - name: 提交并推送
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          git config user.name "mood-bot"
+          git config user.email "mood-bot@users.noreply.github.com"
+          git add data/
+          DATE=$(python -c "import json;print(json.load(open('data/mood.json'))['meta']['date'])")
+          git commit -m "data: 情绪面板 $DATE 自动更新"
+          git push
+
+      - name: 失败通知（可选）
+        if: failure()
+        run: |
+          echo "::warning::每日更新失败，请检查 Actions 日志。可手动 workflow_dispatch 补跑。"
