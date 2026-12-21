@@ -1,13 +1,13 @@
 {
   "meta": {
     "date": "2026-12-18",
-    "updated_at": "2026-12-20T05:28:37",
+    "updated_at": "2026-12-21T06:00:39",
     "source": "hybrid",
     "version": "20261218",
     "stale": false,
     "composite_check": {
-      "calculated": 34.7,
-      "upstream": 34.7
+      "calculated": 34.78,
+      "upstream": 34.78
     },
     "sources": {
       "self": [
@@ -25,7 +25,7 @@
     }
   },
   "composite": {
-    "value": 34.7,
+    "value": 34.78,
     "state_level": 2,
     "state": "中立",
     "color": "#1E88FF"
@@ -35,16 +35,16 @@
       "id": 1,
       "key": "rp",
       "name": "A股风险溢价",
-      "raw": 13.79,
+      "raw": 13.8,
       "raw_unit": "%",
-      "value": 13.79,
+      "value": 13.8,
       "state_level": 1,
       "state": "积极",
       "color": "#11B66E",
       "fen": {
         "3y": 26.77,
         "5y": 19.45,
-        "10y": 13.79
+        "10y": 13.8
       },
       "desc": "A股风险溢价（股债风险溢价）= 股票相对债券的预期收益补偿。该指标越大，说明股票类资产相对债券越便宜、投资性价比越高，一般对应股市的阶段性底部区域；指标越小，则股票相对越贵、性价比越低。",
       "available": true,
@@ -114,12 +114,12 @@
       "name": "全市场换手率",
       "raw": 38.9,
       "raw_unit": "%",
-      "value": 1.23,
+      "value": 1.24,
       "state_level": 1,
       "state": "积极",
       "color": "#11B66E",
       "fen": {
-        "all": 1.23
+        "all": 1.24
       },
       "desc": "全市场换手率，是量价维度的情绪指标，反映交易火热程度。换手率逼近极值附近可能预示行情正在筑顶或磨底，也偶有急速攀升引爆行情的情形，需结合具体行情辩证看待。",
       "available": true,
@@ -171,7 +171,7 @@
       "name": "神奇指标",
       "raw": 500.62,
       "raw_unit": "%",
-      "value": 62.58,
+      "value": 63.2,
       "state_level": 2,
       "state": "中立",
       "color": "#1E88FF",

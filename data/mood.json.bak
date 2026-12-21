@@ -1,13 +1,13 @@
 {
   "meta": {
     "date": "2026-12-18",
-    "updated_at": "2026-12-19T05:34:12",
+    "updated_at": "2026-12-20T05:28:37",
     "source": "hybrid",
     "version": "20261218",
     "stale": false,
     "composite_check": {
-      "calculated": 34.65,
-      "upstream": 34.65
+      "calculated": 34.7,
+      "upstream": 34.7
     },
     "sources": {
       "self": [
@@ -25,7 +25,7 @@
     }
   },
   "composite": {
-    "value": 34.65,
+    "value": 34.7,
     "state_level": 2,
     "state": "中立",
     "color": "#1E88FF"
@@ -75,15 +75,15 @@
       "name": "新基金发行",
       "raw": 17.6,
       "raw_unit": "%",
-      "value": 14.68,
+      "value": 15.09,
       "state_level": 1,
       "state": "积极",
       "color": "#11B66E",
       "fen": {
-        "全部": 32.09,
-        "10y": 14.68,
-        "3y": 21.55,
-        "5y": 20.33
+        "全部": 32.41,
+        "10y": 15.09,
+        "3y": 22.79,
+        "5y": 21.16
       },
       "desc": "新基金发行（近 90 日滚动日均发行份额），反映股市整体的资金亢奋程度。通常用作反向指标——发行越冷清，越可能接近市场底部。",
       "available": true,
